@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha princesa ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <div class="beating-heart">❤️</div>
+            <!-- Primeira etapa: pedir para tocar a música -->
+            <p id="intro-step1-text" class="intro-phrase show">Para começar, clique no player abaixo para tocar a música</p>
+            <div id="intro-audio-container" class="intro-audio-container">
+                <audio id="intro-audio-player" controls loop>
+                    <source src="musica.mp3" type="audio/mpeg">
+                    Seu navegador não suporta o elemento de áudio.
+                </audio>
+            </div>
+            <!-- Segunda etapa: as mensagens -->
+            <p id="intro-text-1" class="intro-phrase hidden">Algumas pessoas entram na nossa vida sem avisar...</p>
+            <p id="intro-text-2" class="intro-phrase hidden">...e acabam mudando tudo.</p>
+            <button id="start-btn" class="btn hidden">Entrar ❤️</button>
+        </div>
+    </div>
+
+    <div id="particles-container"></div>
+
+    <section id="page1" class="page active">
+        <div class="content">
+            <h1 class="fade-in">Para uma pessoa muito especial para mim ❤️</h1>
+            <button class="btn" onclick="nextPage(2)">Clique Aqui</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="content">
+            <h1 class="name-title">Ana Beatriz Eloi da Costa ❤️</h1>
+            <button class="btn" onclick="nextPage(3)">Aqui um pouco do meu amor por você</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="content">
+            <h1 class="history-title">❤️ Nossa História ❤️</h1>
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <span id="counter-days" class="counter-value">0</span>
+                    <span class="counter-label">Dias</span>
+                </div>
+                <div class="counter-item">
+                    <span id="counter-hours" class="counter-value">0</span>
+                    <span class="counter-label">Horas</span>
+                </div>
+                <div class="counter-item">
+                    <span id="counter-minutes" class="counter-value">0</span>
+                    <span class="counter-label">Minutos</span>
+                </div>
+            </div>
+            <p class="history-text">Desde 2020, nossas histórias se cruzaram e, com o passar do tempo, você se tornou uma das pessoas mais especiais da minha vida.</p>
+            <button class="btn" onclick="nextPage(4)">Continuar</button>
+        </div>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="content gallery-content">
+            <h1 class="gallery-title">Nossos Momentos ✨</h1>
+            <div class="polaroid-carousel-container">
+                <div class="polaroid-carousel">
+                    <div class="polaroid-item active" style="--angle: -3deg;">
+                        <img src="foto1.jpeg" alt="Momento 1">
+                    </div>
+                    <div class="polaroid-item" style="--angle: 2deg;">
+                        <img src="foto2.jpeg" alt="Momento 2">
+                    </div>
+                    <div class="polaroid-item" style="--angle: -1deg;">
+                        <img src="foto3.jpeg" alt="Momento 3">
+                    </div>
+                    <div class="polaroid-item" style="--angle: 4deg;">
+                        <img src="foto4.jpeg" alt="Momento 4">
+                    </div>
+                    <div class="polaroid-item" style="--angle: -2deg;">
+                        <img src="foto5.jpeg" alt="Momento 5">
+                    </div>
+                    <div class="polaroid-item" style="--angle: 1deg;">
+                        <img src="foto6.jpeg" alt="Momento 6">
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" onclick="prevPolaroid()">❮</button>
+                    <button class="carousel-btn next" onclick="nextPolaroid()">❯</button>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentPolaroid(0)"></span>
+                    <span class="dot" onclick="currentPolaroid(1)"></span>
+                    <span class="dot" onclick="currentPolaroid(2)"></span>
+                    <span class="dot" onclick="currentPolaroid(3)"></span>
+                    <span class="dot" onclick="currentPolaroid(4)"></span>
+                    <span class="dot" onclick="currentPolaroid(5)"></span>
+                </div>
+            </div>
+            <p class="gallery-caption">A mulher que conheci de repente, e hoje me faz super bem. ❤️</p>
+            <button id="next-page-btn" class="btn" style="display: none;" onclick="nextPage(5)">Próximo</button>
+        </div>
+    </section>
+
+    <section id="page5" class="page">
+        <div class="content">
+            <h1 class="secret-title">🔐 Antes de continuar...</h1>
+            <p class="secret-text">Digite uma data muito especial para você.</p>
+            <input type="text" id="secret-code" class="secret-input" placeholder="DDMMAAAA" maxlength="8">
+            <p id="error-message" class="error-message"></p>
+            <button class="btn" onclick="checkSecretCode()">Desbloquear ❤️</button>
+        </div>
+    </section>
+
+    <section id="page6" class="page">
+        <div class="content letter-content">
+            <div id="envelope-wrapper" class="envelope-wrapper">
+                <div class="envelope" onclick="openEnvelope()">
+                    <div class="flap"></div>
+                    <div class="body"></div>
+                    <div class="heart-seal">❤️</div>
+                    <div class="click-me">Clique para abrir</div>
+                </div>
+            </div>
+            
+            <div id="letter-box" class="letter-box hidden">
+                <h2 class="letter-title">I LOVE YOU ❤️</h2>
+                <div class="letter-text-container">
+                    <div id="letter-text" class="letter-text"></div>
+                    <span class="cursor"></span>
+                </div>
+                <div id="ps-text" class="ps-text hidden">
+                    <p>OBS:</p>
+                    <p>Se eu pudesse voltar para 2020,</p>
+                    <p>eu escolheria te conhecer novamente. ❤️</p>
+                </div>
+                <div class="letter-footer">
+                    <p>Feito especialmente para Ana Beatriz Eloi da Costa ❤️</p>
+                    <p class="year">2026</p>
+                </div>
+                <button id="final-btn" class="btn hidden" onclick="startFinalImpact()">Continuar ❤️</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="final-impact-overlay" class="intro-overlay hidden">
+        <div class="intro-content">
+            <p id="final-text-1" class="intro-phrase">E depois de todos esses anos...</p>
+            <p id="final-text-2" class="intro-phrase hidden">Você continua sendo uma das minhas pessoas favoritas. ❤️</p>
+            <button id="finish-btn" class="btn hidden" onclick="showThankYou()">Fim</button>
+            <p id="thank-you-text" class="intro-phrase hidden">Obrigado por chegar até aqui. ❤️</p>
+        </div>
+    </div>
+
+    <div id="hearts-container" class="hearts-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
